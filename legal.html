@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entratix - Términos y Condiciones y Aviso de Privacidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      line-height: 1.2;
+      color: #373736;
+      background: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* HEADER (igual al del sitio) */
+    .header {
+      position: sticky; top: 0; z-index: 1000;
+      background-color: rgba(255,255,255,0.97);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 81px; height: 60px;
+    }
+    .logo-img { width: 107px; height: 23px; object-fit: contain; }
+    .nav-menu { display: flex; list-style: none; gap: 40px; align-items: center; }
+    .nav-link {
+      text-decoration: none; color: #373736; font-size: 14px;
+      font-weight: 400; padding: 12px 0; transition: color 0.3s;
+    }
+    .nav-link.active { color: #FFFFFF; background-color: #F28F22; padding: 12px 38px; border-radius: 4px; }
+    .nav-link:hover { color: #F28F22; }
+    .demo-btn {
+      background-color: #F28F22; color: #FFFFFF; border: none;
+      padding: 12px 23px; font-size: 14px; font-weight: 400;
+      cursor: pointer; border-radius: 4px; white-space: nowrap;
+      font-family: 'Montserrat', sans-serif;
+      transition: background 0.3s, transform 0.15s;
+    }
+    .demo-btn:hover { background-color: #e07d1a; transform: translateY(-1px); }
+    .demo-btn:active { transform: translateY(0); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px; z-index: 1100;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #373736; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0;
+      background: rgba(255,255,255,0.98); z-index: 1050;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 28px; padding: 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { text-decoration: none; color: #373736; font-size: 20px; padding: 10px 0; transition: color 0.2s; }
+    .mobile-menu a.active { color: #F28F22; font-weight: 600; }
+    .mobile-menu a:hover { color: #F28F22; }
+    .mobile-menu .demo-btn { margin-top: 10px; width: 220px; text-align: center; font-size: 16px; padding: 14px 23px; }
+
+    /* HERO LEGAL */
+    .legal-hero {
+      background-color: #F28F22; color: #fff;
+      padding: 56px 24px 50px; text-align: center;
+    }
+    .legal-hero h1 { font-size: 34px; font-weight: 600; letter-spacing: 1px; }
+    .legal-hero p { font-size: 16px; margin-top: 10px; opacity: 0.95; }
+
+    /* TABS */
+    .legal-tabs {
+      position: sticky; top: 60px; z-index: 500;
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      background: #fff; padding: 18px 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+    .legal-tab {
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500;
+      color: #373736; background: #f3f3f2; border: 1px solid #e3e3e1;
+      padding: 11px 26px; border-radius: 30px; cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .legal-tab:hover { border-color: #F28F22; color: #F28F22; }
+    .legal-tab.active { background: #F28F22; color: #fff; border-color: #F28F22; }
+
+    /* CONTENIDO LEGAL */
+    .legal-wrap { max-width: 880px; margin: 0 auto; padding: 50px 28px 70px; }
+    .legal-doc { display: none; }
+    .legal-doc.active { display: block; animation: fadeIn 0.4s ease both; }
+
+    .legal-doc > h2:first-child { margin-top: 0; }
+    .legal-doc h2 {
+      font-size: 20px; font-weight: 600; color: #373736;
+      margin: 42px 0 16px; padding-left: 14px;
+      border-left: 4px solid #F28F22; line-height: 1.35;
+    }
+    .legal-doc h3 {
+      font-size: 16px; font-weight: 600; color: #F28F22;
+      margin: 26px 0 12px;
+    }
+    .legal-doc p { font-size: 15px; line-height: 1.75; margin: 0 0 14px; color: #4a4a48; }
+    .legal-doc ul, .legal-doc ol { margin: 0 0 16px 4px; padding-left: 26px; }
+    .legal-doc li { font-size: 15px; line-height: 1.7; margin-bottom: 8px; color: #4a4a48; }
+    .legal-doc ul li::marker { color: #F28F22; }
+    .legal-doc strong { color: #373736; font-weight: 600; }
+    .legal-doc a { color: #F28F22; text-decoration: none; word-break: break-word; }
+    .legal-doc a:hover { text-decoration: underline; }
+    .legal-intro { font-size: 15px; line-height: 1.75; margin-bottom: 8px; color: #4a4a48; }
+    .legal-updated {
+      margin-top: 46px; padding-top: 18px; border-top: 1px solid #ececea;
+      font-size: 13px; color: #8a8a88; font-style: italic;
+    }
+
+    /* BACK TO TOP */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 44px; height: 44px; background-color: #F28F22;
+      color: #fff; border: none; border-radius: 50%; font-size: 22px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; z-index: 900;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+      transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-3px); background-color: #e07d1a; }
+
+    /* FOOTER (igual al del sitio) */
+    .footer { background-color: rgba(145,145,145,.65); padding: 18px 0; }
+    .footer-content {
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1200px; margin: 0 auto; padding: 0 119px;
+    }
+    .footer-logo-img { width: 135px; height: 29px; object-fit: contain; }
+    .footer-legal { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+    .footer-legal a { text-decoration: none; color: #373736; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+    .footer-legal a:hover { color: #F28F22; }
+    .social-links { display: flex; gap: 16px; }
+    .social-icon { width: 27px; height: 27px; object-fit: contain; transition: transform 0.2s; }
+    .social-link:hover .social-icon { transform: scale(1.15); opacity: 0.85; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .nav { padding: 0 40px; }
+      .nav-menu { gap: 24px; }
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-menu { display: none; }
+      .demo-btn.desktop-btn { display: none; }
+      .hamburger { display: flex; }
+      .legal-hero { padding: 42px 20px 38px; }
+      .legal-hero h1 { font-size: 25px; }
+      .legal-hero p { font-size: 14px; }
+      .legal-tabs { top: 60px; gap: 8px; padding: 14px 14px; }
+      .legal-tab { padding: 10px 18px; font-size: 13px; }
+      .legal-wrap { padding: 34px 20px 54px; }
+      .legal-doc h2 { font-size: 18px; }
+      .footer-content { flex-direction: column; gap: 16px; padding: 0 20px; text-align: center; }
+      .back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">
+        <a href="index.html">
+          <img src="https://static.codia.ai/image/2025-10-17/XgqFsGtfwj.png" alt="Logo Entratix" class="logo-img" />
+        </a>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="industrias.html" class="nav-link">Industrias</a></li>
+        <li><a href="industrias.html#clientes" class="nav-link">Clientes</a></li>
+        <li><a href="servicios.html" class="nav-link">Servicio</a></li>
+        <li><a href="productos.html" class="nav-link">Productos</a></li>
+        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+      </ul>
+      <button class="demo-btn desktop-btn" onclick="window.location.href='contacto.html'">Realiza tu demo</button>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="industrias.html">Industrias</a>
+    <a href="industrias.html#clientes">Clientes</a>
+    <a href="servicios.html">Servicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="contacto.html">Contacto</a>
+    <button class="demo-btn" onclick="window.location.href='contacto.html'">Realiza tu demo</button>
+  </div>
+
+  <section class="legal-hero">
+    <h1>Marco Legal</h1>
+    <p>Términos y Condiciones y Aviso de Privacidad de Entratix</p>
+  </section>
+
+  <div class="legal-tabs">
+    <button class="legal-tab active" data-target="terminos">Términos y Condiciones</button>
+    <button class="legal-tab" data-target="aviso">Aviso de Privacidad</button>
+  </div>
+
+  <div class="legal-wrap">
+    <article id="terminos" class="legal-doc active">
+      <h2>Términos y Condiciones de uso de la plataforma Entratix</h2>
+
+      <h2>1. Objeto</h2>
+      <p>Los presentes Términos y Condiciones (los "Términos y Condiciones") regulan el acceso, navegación, registro, uso y contratación de los servicios ofrecidos a través de la plataforma tecnológica operada por Soluciones 4DB, S.A. de C.V., titular de la marca ENTRATIX (en lo sucesivo, "ENTRATIX"), incluyendo su sitio web, aplicaciones, herramientas digitales, módulos de venta, canales electrónicos y cualquier otro medio mediante el cual se comercialicen boletos o se presten servicios relacionados.</p>
+      <p>Asimismo, regulan la relación jurídica existente entre ENTRATIX y los Usuarios que utilicen la plataforma para adquirir boletos, acceder a eventos, utilizar funcionalidades tecnológicas o contratar cualquiera de los servicios ofrecidos por ENTRATIX.</p>
+      <p>Los presentes Términos y Condiciones son obligatorios para toda persona que acceda, navegue o utilice la plataforma, independientemente de que realice o no una compra.</p>
+
+      <h2>2. Definiciones</h2>
+      <p>Para efectos de los presentes Términos y Condiciones, los términos que a continuación se indican tendrán el significado siguiente:</p>
+      <ul>
+        <li><strong>ENTRATIX:</strong> Soluciones 4DB, S.A. de C.V., titular y operadora de la plataforma tecnológica utilizada para la comercialización, administración y distribución de boletos y demás servicios relacionados.</li>
+        <li><strong>Usuario:</strong> Persona física que accede, navega, consulta información, crea una cuenta, adquiere boletos o utiliza cualquiera de las funcionalidades disponibles dentro de la plataforma.</li>
+        <li><strong>Organizador:</strong> Persona física o moral responsable de la organización, producción, promoción, operación y ejecución de un evento comercializado a través de la plataforma.</li>
+        <li><strong>Evento:</strong> Cualquier espectáculo, concierto, festival, obra de teatro, evento deportivo, conferencia, experiencia, actividad recreativa o cualquier otra actividad cuya comercialización de boletos se realice mediante la plataforma ENTRATIX.</li>
+        <li><strong>Boleto:</strong> Documento físico o electrónico que acredita el derecho de acceso a un evento conforme a las condiciones establecidas por el Organizador.</li>
+        <li><strong>Cuenta:</strong> Registro creado por el Usuario dentro de la plataforma que permite acceder a determinados servicios, consultar compras realizadas y administrar la información relacionada con su perfil.</li>
+        <li><strong>Cargo por Servicio:</strong> Importe adicional al valor nominal del boleto correspondiente a los servicios tecnológicos, administrativos y operativos proporcionados por ENTRATIX para la comercialización de boletos.</li>
+        <li><strong>Plataforma:</strong> El conjunto de sistemas informáticos, sitios web, aplicaciones móviles, módulos de venta, herramientas tecnológicas y demás infraestructura operada por ENTRATIX para la prestación de sus servicios.</li>
+      </ul>
+
+      <h2>3. Aceptación de los Términos y Condiciones</h2>
+      <p>El acceso, navegación, registro o utilización de la plataforma implica la lectura, comprensión y aceptación expresa de los presentes Términos y Condiciones, así como del Aviso de Privacidad y demás políticas publicadas por ENTRATIX.</p>
+      <p>En caso de que el Usuario no esté de acuerdo con cualquiera de las disposiciones contenidas en estos Términos y Condiciones, deberá abstenerse de utilizar la plataforma y de contratar cualquiera de los servicios ofrecidos por ENTRATIX.</p>
+      <p>ENTRATIX podrá solicitar, cuando así lo considere necesario, la aceptación expresa de los presentes Términos y Condiciones mediante mecanismos electrónicos, casillas de verificación ("check box"), firma electrónica, autenticación digital o cualquier otro medio tecnológicamente válido.</p>
+      <p>La utilización continua de la plataforma después de la publicación de modificaciones a los presentes Términos y Condiciones constituirá aceptación de dichas modificaciones.</p>
+
+      <h2>4. Capacidad legal</h2>
+      <p>Al utilizar la plataforma, el Usuario declara y garantiza que:</p>
+      <ol>
+        <li>Cuenta con capacidad legal suficiente para obligarse conforme a la legislación aplicable.</li>
+        <li>Tiene al menos dieciocho (18) años de edad o, en caso de ser menor de edad, actúa bajo la supervisión y autorización de quien ejerza la patria potestad o tutela.</li>
+        <li>Toda la información proporcionada a ENTRATIX es veraz, completa, exacta y se encuentra actualizada.</li>
+        <li>Utilizará la plataforma únicamente para fines lícitos y de conformidad con los presentes Términos y Condiciones.</li>
+      </ol>
+      <p>El Usuario será el único responsable de las consecuencias derivadas de proporcionar información falsa, incompleta o inexacta.</p>
+
+      <h2>5. Registro y cuenta de usuario</h2>
+      <p>Para acceder a determinadas funcionalidades de la plataforma, ENTRATIX podrá requerir la creación de una Cuenta.</p>
+      <p>El Usuario se obliga a proporcionar información veraz, completa y actualizada durante el proceso de registro y a mantener dicha información permanentemente actualizada.</p>
+      <p>Cada Cuenta será personal e intransferible.</p>
+      <p>El Usuario será responsable de:</p>
+      <ul>
+        <li>Mantener la confidencialidad de sus credenciales de acceso.</li>
+        <li>Resguardar sus contraseñas.</li>
+        <li>Evitar el acceso de terceros a su Cuenta.</li>
+        <li>Notificar inmediatamente a ENTRATIX cualquier uso no autorizado de la misma.</li>
+      </ul>
+      <p>Toda actividad realizada desde una Cuenta se presumirá realizada por su titular, salvo prueba en contrario.</p>
+      <p>ENTRATIX podrá solicitar procedimientos adicionales de autenticación cuando lo considere necesario para proteger la seguridad de la plataforma o prevenir actividades fraudulentas.</p>
+
+      <h2>6. Uso de la plataforma</h2>
+      <p>ENTRATIX pone a disposición del Usuario una plataforma tecnológica destinada a facilitar la comercialización, distribución y administración de boletos para eventos organizados por terceros, así como otros servicios relacionados.</p>
+      <p>El Usuario se obliga a utilizar la plataforma de manera diligente, lícita y conforme a los presentes Términos y Condiciones.</p>
+      <p>Queda estrictamente prohibido:</p>
+      <ul>
+        <li>Utilizar la plataforma con fines ilícitos o fraudulentos.</li>
+        <li>Suplantar la identidad de terceros.</li>
+        <li>Proporcionar información falsa o inexacta.</li>
+        <li>Intentar vulnerar la seguridad de la plataforma.</li>
+        <li>Acceder sin autorización a sistemas, bases de datos o servidores.</li>
+        <li>Introducir virus, malware, código malicioso o cualquier elemento que pueda afectar el funcionamiento de la plataforma.</li>
+        <li>Utilizar robots, bots, spiders, scrapers o mecanismos automatizados para adquirir boletos o extraer información de la plataforma.</li>
+        <li>Revender boletos cuando ello esté prohibido por el Organizador o por la legislación aplicable.</li>
+        <li>Realizar cualquier acto que pueda afectar la disponibilidad, integridad o seguridad de los servicios proporcionados por ENTRATIX.</li>
+      </ul>
+      <p>ENTRATIX podrá suspender temporal o definitivamente el acceso de cualquier Usuario cuando detecte actividades que pudieran comprometer la seguridad de la plataforma, incumplimientos a los presentes Términos y Condiciones, intentos de fraude o cualquier conducta que pueda generar daños a ENTRATIX, al Organizador o a terceros.</p>
+      <p>Dicha suspensión podrá realizarse de manera preventiva y sin necesidad de autorización judicial previa, sin que ello genere responsabilidad alguna para ENTRATIX.</p>
+
+      <h2>7. Disponibilidad de la plataforma</h2>
+      <p>ENTRATIX realizará esfuerzos razonables para mantener disponible la plataforma de manera continua; sin embargo, no garantiza que su funcionamiento sea ininterrumpido o libre de errores.</p>
+      <p>La plataforma podrá suspenderse total o parcialmente por motivos de mantenimiento preventivo, mantenimiento correctivo, actualizaciones, mejoras tecnológicas, fallas en servicios de telecomunicaciones, caso fortuito, fuerza mayor o cualquier otra circunstancia ajena al control razonable de ENTRATIX.</p>
+      <p>ENTRATIX no será responsable por interrupciones temporales del servicio derivadas de cualquiera de las circunstancias antes descritas.</p>
+
+      <h2>8. Organizador del evento y alcance de los servicios de Entratix</h2>
+      <p>ENTRATIX proporciona una plataforma tecnológica destinada a la comercialización, distribución, administración y validación de boletos para eventos organizados por terceros.</p>
+      <p>Salvo que expresamente se indique lo contrario en la información particular de un evento, ENTRATIX actúa exclusivamente como proveedor del servicio de boletaje y plataforma tecnológica, sin intervenir en la organización, producción, operación o ejecución de los eventos.</p>
+      <p>El Organizador será la persona física o moral identificada en la información correspondiente a cada evento y será el único responsable de:</p>
+      <ul>
+        <li>La organización, producción y realización del evento.</li>
+        <li>La selección del recinto.</li>
+        <li>La programación del evento.</li>
+        <li>La venta autorizada de boletos.</li>
+        <li>Las políticas de acceso.</li>
+        <li>La logística del evento.</li>
+        <li>La seguridad del recinto.</li>
+        <li>La calidad del espectáculo.</li>
+        <li>La contratación de artistas, proveedores y personal.</li>
+        <li>La cancelación, suspensión, reprogramación o modificación del evento.</li>
+        <li>Cualquier otra obligación inherente a la organización del evento.</li>
+      </ul>
+      <p>En consecuencia, cualquier reclamación relacionada con la realización, ejecución o calidad del evento deberá dirigirse directamente al Organizador.</p>
+      <p>Sin perjuicio de lo anterior, ENTRATIX podrá colaborar con el Usuario facilitando la comunicación con el Organizador cuando ello resulte posible, sin que dicha actuación implique asumir responsabilidad alguna respecto del evento.</p>
+
+      <h2>9. Disponibilidad de boletos</h2>
+      <p>La disponibilidad de boletos dependerá exclusivamente del inventario autorizado por el Organizador.</p>
+      <p>La inclusión de un evento dentro de la plataforma no garantiza la disponibilidad permanente de boletos.</p>
+      <p>Los boletos podrán agotarse en cualquier momento sin previo aviso.</p>
+      <p>La incorporación de boletos al carrito de compra no constituye una reserva definitiva.</p>
+      <p>La compra únicamente se entenderá perfeccionada cuando:</p>
+      <ol>
+        <li>El pago haya sido autorizado por la institución financiera correspondiente.</li>
+        <li>ENTRATIX confirme electrónicamente la operación.</li>
+        <li>Se genere el boleto correspondiente.</li>
+      </ol>
+      <p>Mientras ello no ocurra, los boletos podrán continuar disponibles para otros usuarios.</p>
+      <p>ENTRATIX se reserva el derecho de establecer límites respecto al número máximo de boletos que podrán adquirirse por Usuario, por transacción, por tarjeta bancaria, por cuenta, por domicilio IP, por dispositivo o por cualquier otro criterio de seguridad que considere pertinente.</p>
+
+      <h2>10. Proceso de compra</h2>
+      <p>Para adquirir boletos, el Usuario deberá:</p>
+      <ol>
+        <li>Seleccionar el evento correspondiente.</li>
+        <li>Elegir la cantidad y localidad de los boletos.</li>
+        <li>Revisar cuidadosamente la información de su compra antes de confirmar la operación.</li>
+        <li>Proporcionar la información solicitada para el procesamiento del pago.</li>
+        <li>Confirmar expresamente la compra.</li>
+      </ol>
+      <p>Una vez concluido el proceso de compra y autorizado el pago, ENTRATIX enviará al Usuario una confirmación electrónica de la operación.</p>
+      <p>El Usuario será el único responsable de verificar que la información del evento, fecha, horario, recinto, localidades y cantidad de boletos seleccionados sea correcta antes de concluir la compra.</p>
+      <p>Las compras realizadas serán consideradas definitivas una vez confirmadas, salvo en los casos expresamente previstos en los presentes Términos y Condiciones o en la legislación aplicable.</p>
+
+      <h2>11. Precios, cargos por servicio y formas de pago</h2>
+      <p>Los precios publicados en la plataforma podrán integrar uno o varios de los siguientes conceptos:</p>
+      <ul>
+        <li>Valor nominal del boleto.</li>
+        <li>Cargo por servicio.</li>
+        <li>Comisiones bancarias.</li>
+        <li>Impuestos cuando resulten aplicables.</li>
+        <li>Cualquier otro concepto previamente informado al Usuario.</li>
+      </ul>
+      <p>Antes de concluir la compra, el Usuario podrá visualizar el desglose de los conceptos que integran el importe total de la operación.</p>
+      <p>Todos los pagos serán procesados mediante instituciones financieras o proveedores especializados de procesamiento de pagos.</p>
+      <p>ENTRATIX no almacena los datos completos de tarjetas bancarias utilizadas por los Usuarios, los cuales son administrados directamente por los proveedores autorizados de servicios de pago.</p>
+      <p>La autorización o rechazo de cualquier operación dependerá exclusivamente de la institución financiera correspondiente.</p>
+
+      <h2>12. Validación de operaciones y prevención de fraude</h2>
+      <p>Con el objeto de proteger a los Usuarios, Organizadores y a la propia plataforma, ENTRATIX podrá implementar mecanismos de validación y prevención de fraude antes, durante o después de una compra.</p>
+      <p>Como parte de dichos procesos, ENTRATIX podrá:</p>
+      <ul>
+        <li>Solicitar información adicional para verificar la identidad del Usuario.</li>
+        <li>Requerir documentación que acredite la titularidad del medio de pago utilizado.</li>
+        <li>Validar operaciones con las instituciones financieras correspondientes.</li>
+        <li>Retener temporalmente la emisión de boletos.</li>
+        <li>Suspender temporalmente una operación mientras se realizan verificaciones.</li>
+        <li>Cancelar operaciones cuando existan elementos razonables que permitan presumir un uso indebido de la plataforma o un riesgo de fraude.</li>
+      </ul>
+      <p>ENTRATIX podrá negar el acceso a la plataforma, cancelar compras, bloquear cuentas o restringir futuras operaciones cuando detecte, entre otros supuestos:</p>
+      <ul>
+        <li>Uso de tarjetas bancarias sin autorización.</li>
+        <li>Información falsa o inconsistente.</li>
+        <li>Intentos de fraude.</li>
+        <li>Uso de bots o mecanismos automatizados.</li>
+        <li>Reventa prohibida.</li>
+        <li>Incumplimiento de los presentes Términos y Condiciones.</li>
+        <li>Cualquier conducta que pueda comprometer la seguridad de la plataforma.</li>
+      </ul>
+      <p>Lo anterior podrá realizarse sin responsabilidad para ENTRATIX y sin perjuicio de las acciones legales que correspondan.</p>
+
+      <h2>13. Entrega de boletos</h2>
+      <p>La entrega de boletos se realizará mediante la modalidad indicada para cada evento.</p>
+      <p>Dependiendo del evento, los boletos podrán entregarse mediante:</p>
+      <ul>
+        <li>Boletos electrónicos.</li>
+        <li>Código QR.</li>
+        <li>Wallet digital.</li>
+        <li>Will Call.</li>
+        <li>Taquilla.</li>
+        <li>Cualquier otro mecanismo autorizado por el Organizador.</li>
+      </ul>
+      <p>Cuando la modalidad corresponda a Will Call, el Usuario deberá acudir al módulo de entrega habilitado por el Organizador dentro de los horarios previamente establecidos.</p>
+      <p>Para recoger los boletos podrá requerirse la presentación de:</p>
+      <ul>
+        <li>Identificación oficial vigente.</li>
+        <li>Tarjeta utilizada para realizar la compra, cuando resulte aplicable.</li>
+        <li>Número de orden o confirmación.</li>
+        <li>Código QR.</li>
+        <li>Cualquier otro documento razonablemente necesario para verificar la identidad del comprador.</li>
+      </ul>
+      <p>ENTRATIX y el Organizador podrán negar la entrega de los boletos cuando no sea posible verificar la identidad del comprador o existan elementos que hagan presumir un uso fraudulento de la operación.</p>
+
+      <h2>14. Acceso al evento</h2>
+      <p>La posesión de un boleto no garantiza por sí misma el acceso al evento cuando el Usuario incumpla las políticas establecidas por el Organizador o el recinto.</p>
+      <p>El acceso podrá ser negado, entre otros supuestos, cuando:</p>
+      <ul>
+        <li>El boleto presente alteraciones.</li>
+        <li>El código QR haya sido previamente utilizado.</li>
+        <li>Existan indicios de falsificación.</li>
+        <li>El boleto haya sido adquirido mediante fraude.</li>
+        <li>El Usuario incumpla las políticas de acceso del Organizador o del recinto.</li>
+      </ul>
+      <p>Las políticas de acceso, permanencia y admisión serán determinadas exclusivamente por el Organizador y por el recinto correspondiente.</p>
+      <p>ENTRATIX no será responsable por la negativa de acceso derivada del incumplimiento de dichas políticas.</p>
+
+      <h2>15. Cancelación, reprogramación y modificación de eventos</h2>
+      <p>La organización, realización, modificación, suspensión, cancelación o reprogramación de los eventos corresponde exclusivamente al Organizador.</p>
+      <p>ENTRATIX no tiene control sobre las decisiones relacionadas con la celebración de los eventos, por lo que no será responsable de dichas determinaciones.</p>
+      <p>Cuando el Organizador informe la cancelación, suspensión, modificación o reprogramación de un evento, ENTRATIX realizará esfuerzos razonables para comunicar dicha información a los Usuarios mediante el correo electrónico registrado, mensajes dentro de la plataforma u otros medios de comunicación disponibles.</p>
+      <p>No obstante, el Usuario reconoce que la recepción efectiva de dichas comunicaciones dependerá de factores ajenos al control de ENTRATIX, por lo que ésta no garantiza que dichas notificaciones sean recibidas oportunamente.</p>
+      <p>En caso de modificación del recinto, fecha, horario, distribución de localidades o cualquier otra condición del evento, serán aplicables las políticas determinadas por el Organizador.</p>
+
+      <h2>16. Política de reembolsos</h2>
+      <p>Salvo disposición expresa en contrario establecida por el Organizador o por la legislación aplicable, las compras realizadas a través de la plataforma tendrán el carácter de definitivas.</p>
+      <p>Los reembolsos únicamente procederán en los siguientes supuestos:</p>
+      <ol>
+        <li>Cuando el Organizador determine la cancelación definitiva del evento.</li>
+        <li>Cuando una autoridad competente ordene el reembolso correspondiente.</li>
+        <li>Cuando así lo establezca expresamente la legislación aplicable.</li>
+      </ol>
+      <p>En caso de proceder un reembolso, éste se sujetará a las políticas establecidas por el Organizador y a las condiciones informadas para el evento correspondiente.</p>
+      <p>Salvo disposición legal en contrario, el reembolso comprenderá únicamente el valor nominal del boleto.</p>
+      <p>Los cargos por servicio, comisiones bancarias, costos de procesamiento de pago y demás conceptos asociados a la operación podrán no ser reembolsables cuando correspondan a servicios efectivamente prestados por ENTRATIX o por terceros.</p>
+      <p>Cuando un evento sea reprogramado, los boletos previamente adquiridos conservarán su validez para la nueva fecha, salvo que el Organizador determine políticas distintas o la legislación aplicable establezca otra cosa.</p>
+      <p>ENTRATIX procesará los reembolsos que le sean instruidos por el Organizador dentro de los plazos razonablemente necesarios, sin que sea responsable por retrasos atribuibles a instituciones financieras, procesadores de pago o terceros involucrados en la operación.</p>
+
+      <h2>17. Limitación de responsabilidad</h2>
+      <p>ENTRATIX proporciona una plataforma tecnológica para facilitar la comercialización y administración de boletos; en consecuencia, su responsabilidad se limita exclusivamente a la prestación de dichos servicios tecnológicos.</p>
+      <p>En la máxima medida permitida por la legislación aplicable, ENTRATIX no será responsable por:</p>
+      <ul>
+        <li>La organización, producción, promoción, operación o ejecución de los eventos.</li>
+        <li>La cancelación, suspensión, reprogramación o modificación de los eventos.</li>
+        <li>Cambios de fecha, horario, recinto o localidades.</li>
+        <li>La calidad, contenido o desarrollo del evento.</li>
+        <li>El incumplimiento de obligaciones asumidas por el Organizador.</li>
+        <li>La negativa de acceso derivada del incumplimiento de las políticas del Organizador o del recinto.</li>
+        <li>Daños personales, pérdidas económicas, gastos de transporte, hospedaje, alimentación o cualquier gasto indirecto relacionado con la asistencia al evento.</li>
+        <li>Objetos extraviados o robados dentro del recinto.</li>
+        <li>Fallas en servicios proporcionados por terceros, incluyendo servicios de telecomunicaciones, instituciones financieras o procesadores de pago.</li>
+        <li>Caso fortuito, fuerza mayor o cualquier circunstancia ajena al control razonable de ENTRATIX.</li>
+      </ul>
+      <p>En ningún caso la responsabilidad total de ENTRATIX frente al Usuario excederá el monto efectivamente pagado por los servicios prestados directamente por ENTRATIX, en la medida permitida por la legislación aplicable.</p>
+
+      <h2>18. Caso fortuito y fuerza mayor</h2>
+      <p>ENTRATIX no será responsable por el incumplimiento o retraso en el cumplimiento de cualquiera de sus obligaciones cuando ello derive de acontecimientos de caso fortuito o fuerza mayor.</p>
+      <p>Se considerarán, entre otros, supuestos de caso fortuito o fuerza mayor:</p>
+      <ul>
+        <li>Fenómenos naturales.</li>
+        <li>Incendios.</li>
+        <li>Inundaciones.</li>
+        <li>Terremotos.</li>
+        <li>Epidemias o pandemias.</li>
+        <li>Actos de autoridad.</li>
+        <li>Conflictos laborales.</li>
+        <li>Ataques cibernéticos generalizados.</li>
+        <li>Interrupciones de energía eléctrica.</li>
+        <li>Fallas masivas de telecomunicaciones.</li>
+        <li>Actos de terceros.</li>
+        <li>Cualquier otra circunstancia imprevisible o inevitable que impida la correcta prestación de los servicios.</li>
+      </ul>
+
+      <h2>19. Propiedad intelectual</h2>
+      <p>Todos los derechos de propiedad intelectual e industrial relacionados con la plataforma ENTRATIX, incluyendo de manera enunciativa mas no limitativa:</p>
+      <ul>
+        <li>Software.</li>
+        <li>Código fuente y código objeto.</li>
+        <li>Diseño.</li>
+        <li>Interfaces.</li>
+        <li>Bases de datos.</li>
+        <li>Algoritmos.</li>
+        <li>Logotipos.</li>
+        <li>Marcas.</li>
+        <li>Avisos comerciales.</li>
+        <li>Nombres comerciales.</li>
+        <li>Imágenes.</li>
+        <li>Fotografías.</li>
+        <li>Videos.</li>
+        <li>Textos.</li>
+        <li>Manuales.</li>
+        <li>Documentación técnica.</li>
+        <li>Contenido gráfico.</li>
+        <li>Elementos audiovisuales.</li>
+        <li>Funcionalidades.</li>
+      </ul>
+      <p>son propiedad exclusiva de ENTRATIX o de sus respectivos titulares y se encuentran protegidos por la legislación nacional e internacional aplicable.</p>
+      <p>El acceso a la plataforma no implica la transmisión, cesión o licencia de derecho alguno de propiedad intelectual distinto del derecho de uso previsto en los presentes Términos y Condiciones.</p>
+
+      <h2>20. Licencia de uso</h2>
+      <p>ENTRATIX concede al Usuario una licencia de uso limitada, personal, no exclusiva, revocable, intransferible y no sublicenciable para acceder y utilizar la plataforma exclusivamente para fines personales y conforme a los presentes Términos y Condiciones.</p>
+      <p>Queda estrictamente prohibido:</p>
+      <ul>
+        <li>Copiar, reproducir o distribuir la plataforma o cualquiera de sus elementos.</li>
+        <li>Modificar, adaptar o crear obras derivadas.</li>
+        <li>Descompilar, realizar ingeniería inversa o intentar obtener el código fuente.</li>
+        <li>Comercializar el acceso a la plataforma.</li>
+        <li>Utilizar la plataforma para fines distintos de aquellos expresamente autorizados.</li>
+        <li>Eliminar avisos de propiedad intelectual.</li>
+        <li>Utilizar la marca ENTRATIX o cualquier otro signo distintivo sin autorización previa y por escrito.</li>
+      </ul>
+      <p>Cualquier uso distinto al expresamente autorizado constituirá una violación a los derechos de propiedad intelectual correspondientes y podrá dar lugar al ejercicio de las acciones legales procedentes.</p>
+
+      <h2>21. Enlaces a sitios de terceros</h2>
+      <p>La plataforma podrá contener enlaces o referencias a sitios web, aplicaciones o servicios operados por terceros.</p>
+      <p>ENTRATIX no controla dichos sitios y, por tanto, no será responsable de su contenido, disponibilidad, funcionamiento, políticas de privacidad o términos y condiciones.</p>
+      <p>El acceso a dichos sitios será responsabilidad exclusiva del Usuario.</p>
+
+      <h2>22. Protección de datos personales</h2>
+      <p>ENTRATIX tratará los datos personales de los Usuarios de conformidad con lo dispuesto en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, su Reglamento, los Lineamientos del Aviso de Privacidad y demás disposiciones legales aplicables.</p>
+      <p>El tratamiento de los datos personales se realizará conforme al Aviso de Privacidad Integral de ENTRATIX, el cual forma parte integrante de los presentes Términos y Condiciones y se encuentra disponible para consulta permanente a través de la plataforma.</p>
+      <p>Cuando ENTRATIX actúe únicamente como Encargado del tratamiento respecto de datos personales incorporados por Clientes Empresariales dentro de la plataforma, dicho tratamiento se sujetará a las instrucciones del Cliente Empresarial correspondiente, quien conservará la calidad de Responsable del tratamiento.</p>
+      <p>Los Usuarios podrán ejercer los Derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO), así como solicitar la revocación del consentimiento o la limitación del uso y divulgación de sus datos personales, en los términos previstos en el Aviso de Privacidad.</p>
+
+      <h2>23. Uso de cookies y tecnologías de rastreo</h2>
+      <p>La plataforma utiliza cookies, web beacons, identificadores de dispositivos y demás tecnologías de rastreo con la finalidad de:</p>
+      <ul>
+        <li>Facilitar la navegación dentro de la plataforma.</li>
+        <li>Mantener sesiones activas.</li>
+        <li>Recordar preferencias del Usuario.</li>
+        <li>Mejorar la experiencia de uso.</li>
+        <li>Detectar actividades inusuales.</li>
+        <li>Prevenir fraudes.</li>
+        <li>Obtener información estadística sobre el funcionamiento de la plataforma.</li>
+      </ul>
+      <p>El Usuario podrá configurar su navegador para bloquear o eliminar dichas tecnologías; sin embargo, ello podría afectar el funcionamiento de determinadas funcionalidades de la plataforma.</p>
+
+      <h2>24. Comunicaciones y notificaciones</h2>
+      <p>El Usuario acepta que todas las comunicaciones relacionadas con la utilización de la plataforma, incluyendo confirmaciones de compra, avisos de seguridad, modificaciones de eventos, notificaciones contractuales y cualquier otra información relacionada con los servicios prestados por ENTRATIX, podrán realizarse mediante:</p>
+      <ul>
+        <li>Correo electrónico.</li>
+        <li>Mensajes SMS.</li>
+        <li>Notificaciones "push".</li>
+        <li>Mensajes dentro de la plataforma.</li>
+        <li>Cualquier otro medio electrónico previamente proporcionado por el Usuario.</li>
+      </ul>
+      <p>Las comunicaciones electrónicas surtirán los mismos efectos jurídicos que las realizadas por escrito y se considerarán válidamente notificadas cuando sean enviadas al medio de contacto registrado por el Usuario.</p>
+      <p>Será responsabilidad exclusiva del Usuario mantener actualizados sus datos de contacto.</p>
+
+      <h2>25. Cesión de derechos y obligaciones</h2>
+      <p>El Usuario no podrá ceder, transmitir, delegar o transferir los derechos u obligaciones derivados de los presentes Términos y Condiciones sin la autorización previa y por escrito de ENTRATIX.</p>
+      <p>ENTRATIX podrá ceder total o parcialmente los derechos y obligaciones derivados de los presentes Términos y Condiciones a cualquiera de sus sociedades afiliadas, subsidiarias, controladoras o sucesoras, o con motivo de procesos de reorganización corporativa, fusión, escisión, adquisición o transmisión de activos, sin necesidad de obtener autorización adicional del Usuario, siempre que se respeten los derechos reconocidos en la legislación aplicable.</p>
+
+      <h2>26. Modificaciones a los Términos y Condiciones</h2>
+      <p>ENTRATIX podrá modificar, actualizar o complementar los presentes Términos y Condiciones en cualquier momento cuando resulte necesario por:</p>
+      <ul>
+        <li>Cambios en la legislación aplicable.</li>
+        <li>Incorporación de nuevos servicios o funcionalidades.</li>
+        <li>Actualizaciones tecnológicas.</li>
+        <li>Cambios en los modelos de operación.</li>
+        <li>Requerimientos regulatorios.</li>
+        <li>Mejoras en la prestación de los servicios.</li>
+        <li>Cualquier otra circunstancia que así lo justifique.</li>
+      </ul>
+      <p>Las modificaciones serán publicadas a través de la plataforma y entrarán en vigor a partir de la fecha indicada en su publicación.</p>
+      <p>El uso continuo de la plataforma con posterioridad a la publicación de dichas modificaciones constituirá aceptación de las mismas.</p>
+
+      <h2>27. Integridad del contrato</h2>
+      <p>Los presentes Términos y Condiciones, conjuntamente con el Aviso de Privacidad, las políticas de reembolso, las políticas particulares de cada evento y cualquier otra política publicada por ENTRATIX que resulte aplicable, constituyen el acuerdo íntegro entre ENTRATIX y el Usuario respecto del acceso y utilización de la plataforma.</p>
+      <p>En caso de existir contradicción entre estos Términos y Condiciones y las condiciones particulares de un evento establecidas por el Organizador, prevalecerán estas últimas únicamente respecto de dicho evento, siempre que no contravengan la legislación aplicable.</p>
+
+      <h2>28. Nulidad parcial</h2>
+      <p>En caso de que cualquier disposición contenida en los presentes Términos y Condiciones sea declarada nula, inválida, ilegal o inaplicable por autoridad competente, dicha circunstancia no afectará la validez, legalidad o exigibilidad de las demás disposiciones, las cuales permanecerán en pleno vigor y surtirán todos sus efectos legales.</p>
+      <p>Las partes acuerdan sustituir la disposición afectada por otra que produzca efectos jurídicos equivalentes y que refleje, en la mayor medida posible, la intención originalmente perseguida.</p>
+
+      <h2>29. No renuncia</h2>
+      <p>La falta de ejercicio o el retraso por parte de ENTRATIX en el ejercicio de cualquier derecho, facultad, acción o recurso previsto en los presentes Términos y Condiciones o en la legislación aplicable no constituirá renuncia al mismo, ni impedirá su ejercicio posterior.</p>
+
+      <h2>30. Ley aplicable y jurisdicción</h2>
+      <p>Los presentes Términos y Condiciones se regirán e interpretarán de conformidad con las leyes vigentes de los Estados Unidos Mexicanos.</p>
+      <p>Para la interpretación, cumplimiento y ejecución de los presentes Términos y Condiciones, las partes se someten expresamente a la jurisdicción de los tribunales competentes de la ciudad de Puebla, Estado de Puebla, renunciando a cualquier otro fuero que pudiera corresponderles por razón de sus domicilios presentes o futuros o por cualquier otra causa, salvo que la legislación aplicable establezca una competencia distinta de carácter irrenunciable.</p>
+
+      <h2>31. Contacto</h2>
+      <p>Para cualquier duda relacionada con los presentes Términos y Condiciones, el Usuario podrá comunicarse con ENTRATIX a través de los siguientes medios:</p>
+      <p><strong>Correo electrónico:</strong><br><a href="mailto:atencionalcliente@entratix.odoo.com">atencionalcliente@entratix.odoo.com</a></p>
+      <p><strong>Domicilio:</strong><br>14 Sur No. Ext. 4302, Interior 112, Colonia Jardines de San Manuel, C.P. 72570, Puebla, Puebla, México.</p>
+
+      <p class="legal-updated">Última actualización: Julio de 2026.</p>
+    </article>
+
+    <article id="aviso" class="legal-doc">
+      <h2>Aviso de Privacidad Integral</h2>
+
+      <h2>Identidad y domicilio del responsable</h2>
+      <p>En cumplimiento con lo dispuesto por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (la "LFPDPPP"), su Reglamento, los Lineamientos del Aviso de Privacidad publicados por la Secretaría de Economía y demás disposiciones legales aplicables, Soluciones 4DB, S.A. de C.V., titular de la marca ENTRATIX (en lo sucesivo, "ENTRATIX"), con domicilio ubicado en 14 Sur No. Ext. 4302, Int. 112, Colonia Jardines de San Manuel, C.P. 72570, Puebla, Puebla, México, pone a disposición de los titulares de los datos personales el presente Aviso de Privacidad Integral, con el objeto de informar la forma en que recaba, utiliza, almacena, protege, transmite y, en su caso, transfiere los datos personales que obtiene con motivo de la prestación de sus servicios.</p>
+      <p>ENTRATIX reconoce la importancia de proteger la privacidad y los datos personales de sus usuarios, clientes, proveedores, colaboradores, representantes, visitantes y demás personas físicas con quienes mantiene una relación jurídica o comercial, por lo que realizará el tratamiento de los datos personales bajo los principios de licitud, consentimiento, información, calidad, finalidad, lealtad, proporcionalidad y responsabilidad, implementando las medidas de seguridad administrativas, técnicas y físicas necesarias para garantizar su confidencialidad, integridad y disponibilidad.</p>
+      <p>El presente Aviso de Privacidad resulta aplicable tanto a los servicios de comercialización y administración de boletos dirigidos a consumidores finales (B2C), como a los servicios tecnológicos consistentes en el licenciamiento, implementación, operación y soporte de plataformas tecnológicas proporcionados a clientes empresariales (B2B).</p>
+
+      <h2>Marco normativo</h2>
+      <p>El tratamiento de los datos personales por parte de ENTRATIX se realizará de conformidad con la LFPDPPP, su Reglamento, los Lineamientos del Aviso de Privacidad emitidos por la Secretaría de Economía, así como cualquier otra disposición legal o administrativa que resulte aplicable.</p>
+      <p>En todo momento, ENTRATIX procurará que el tratamiento de los datos personales se lleve a cabo de manera transparente, legítima y proporcional a las finalidades para las cuales fueron recabados.</p>
+
+      <h2>Definiciones</h2>
+      <p>Para efectos del presente Aviso de Privacidad, los términos que se indican a continuación tendrán el significado que en cada caso se les atribuye, independientemente de que se utilicen en singular o plural:</p>
+      <p><strong>Responsable:</strong> ENTRATIX, quien decide sobre el tratamiento de los datos personales que recaba directamente para las finalidades previstas en el presente Aviso de Privacidad.</p>
+      <ol>
+        <li><strong>Titular:</strong> Persona física a quien corresponden los datos personales objeto de tratamiento.</li>
+        <li><strong>Usuario de la Plataforma:</strong> Persona física que accede, navega, crea una cuenta, utiliza la plataforma tecnológica de ENTRATIX o adquiere boletos, productos o servicios a través de ésta.</li>
+        <li><strong>Cliente Empresarial:</strong> Persona física con actividad empresarial o persona moral que contrata con ENTRATIX el licenciamiento, uso, implementación, administración o acceso a la plataforma tecnológica, así como cualquier otro servicio relacionado con la comercialización, administración, operación o gestión de boletos, eventos, recintos o experiencias.</li>
+        <li><strong>Responsable del Tratamiento:</strong> Persona física o moral que decide sobre las finalidades y los medios del tratamiento de datos personales, en términos de la legislación aplicable.</li>
+        <li><strong>Encargado:</strong> Persona física o moral que trata datos personales por cuenta del Responsable, conforme a las instrucciones que éste le proporcione y únicamente para las finalidades autorizadas.</li>
+        <li><strong>Finalidades Primarias:</strong> Aquellas necesarias para la creación, mantenimiento, ejecución y cumplimiento de la relación jurídica entre el Titular y ENTRATIX, así como para la prestación de los servicios ofrecidos.</li>
+        <li><strong>Finalidades Secundarias:</strong> Aquellas que, sin ser indispensables para la prestación del servicio, permiten mejorar la experiencia del Titular, desarrollar nuevos productos y servicios, realizar actividades comerciales, publicitarias, estadísticas o de mejora continua.</li>
+        <li><strong>Derechos ARCO:</strong> Derechos de Acceso, Rectificación, Cancelación y Oposición previstos por la LFPDPPP que permiten al Titular ejercer control sobre el tratamiento de sus datos personales.</li>
+        <li><strong>Tratamiento:</strong> La obtención, uso, divulgación, almacenamiento, acceso, manejo, aprovechamiento, transferencia, remisión, disposición o cualquier otra operación realizada respecto de datos personales, en los términos previstos por la legislación aplicable.</li>
+        <li><strong>Remisión:</strong> La comunicación de datos personales entre el Responsable y un Encargado para el cumplimiento de una relación jurídica, sin que ello implique una transferencia de datos personales.</li>
+      </ol>
+
+      <h2>Datos personales que recabamos</h2>
+      <p>ENTRATIX podrá recabar datos personales de manera directa, indirecta o por cualquier otro medio permitido por la legislación aplicable, dependiendo de la naturaleza de la relación jurídica que mantenga con el Titular.</p>
+
+      <h3>A. Usuarios de la Plataforma (B2C)</h3>
+      <p>Con motivo de la adquisición de boletos, creación de cuentas de usuario, utilización de la plataforma o contratación de servicios relacionados, ENTRATIX podrá recabar las siguientes categorías de datos personales:</p>
+      <p><strong>1. Datos de identificación y contacto</strong></p>
+      <ul>
+        <li>Nombre completo.</li>
+        <li>Correo electrónico.</li>
+        <li>Número telefónico.</li>
+        <li>Domicilio.</li>
+        <li>Código postal.</li>
+        <li>Ciudad, Estado y país de residencia.</li>
+      </ul>
+      <p><strong>2. Datos fiscales</strong></p>
+      <ul>
+        <li>Registro Federal de Contribuyentes.</li>
+        <li>Domicilio fiscal.</li>
+        <li>Régimen fiscal.</li>
+        <li>Datos necesarios para la emisión de comprobantes fiscales digitales.</li>
+      </ul>
+      <p><strong>3. Datos financieros y de pago</strong></p>
+      <p>ENTRATIX podrá recabar la información necesaria para procesar pagos derivados de la adquisición de boletos o servicios; sin embargo, los datos completos de tarjetas bancarias serán procesados directamente por proveedores especializados de servicios de pago, por lo que ENTRATIX no almacena información completa de dichos instrumentos financieros, salvo aquella estrictamente necesaria para identificar la operación realizada.</p>
+      <p><strong>4. Datos relacionados con el uso de la plataforma</strong></p>
+      <ul>
+        <li>Historial de compras.</li>
+        <li>Eventos adquiridos.</li>
+        <li>Preferencias de navegación.</li>
+        <li>Información relacionada con dispositivos utilizados para acceder a la plataforma.</li>
+        <li>Direcciones IP.</li>
+        <li>Registros de acceso.</li>
+        <li>Información derivada del uso de la plataforma y de sus funcionalidades.</li>
+      </ul>
+      <p>ENTRATIX no recaba datos personales sensibles, salvo que ello resulte estrictamente necesario para la prestación de un servicio específico y exista el consentimiento expreso del Titular, en los casos en que la legislación así lo requiera.</p>
+
+      <h3>B. Clientes Empresariales (B2B)</h3>
+      <p>Cuando una persona física con actividad empresarial o un representante de una persona moral contrate los servicios tecnológicos ofrecidos por ENTRATIX, podrán recabarse, entre otros, los siguientes datos personales:</p>
+      <ul>
+        <li>Nombre.</li>
+        <li>Cargo o puesto.</li>
+        <li>Correo electrónico.</li>
+        <li>Número telefónico.</li>
+        <li>Domicilio.</li>
+        <li>Registro Federal de Contribuyentes.</li>
+        <li>Datos de facturación.</li>
+        <li>Información bancaria cuando resulte necesaria para la administración de pagos o contraprestaciones.</li>
+        <li>Información contenida en contratos, convenios, órdenes de servicio, anexos, poderes, documentación corporativa, expedientes de cumplimiento y demás documentos relacionados con la prestación de los servicios.</li>
+      </ul>
+
+      <h2>Tratamiento de datos personales por cuenta de Clientes Empresariales</h2>
+      <p>Además de operar una plataforma destinada a la comercialización de boletos dirigida a usuarios finales, ENTRATIX presta servicios tecnológicos consistentes en el licenciamiento, implementación, configuración, administración, mantenimiento, actualización y soporte de plataformas para la gestión, administración y comercialización de boletos y eventos.</p>
+      <p>Como parte de dichos servicios, los Clientes Empresariales podrán incorporar, almacenar o administrar dentro de la plataforma datos personales de sus propios clientes, asistentes, usuarios, consumidores, empleados, proveedores o cualquier otro tercero relacionado con su operación.</p>
+      <p>Cuando ello ocurra, ENTRATIX podrá, según corresponda al servicio contratado, acceder, alojar, almacenar, consultar, organizar, respaldar, transmitir, migrar, actualizar o realizar cualquier otro tratamiento estrictamente necesario para la correcta prestación de los servicios tecnológicos contratados.</p>
+      <p>En estos supuestos, ENTRATIX actuará únicamente en su carácter de Encargado del tratamiento, realizando el tratamiento exclusivamente por cuenta y conforme a las instrucciones documentadas del Cliente Empresarial, quien conservará en todo momento la calidad de Responsable del tratamiento, siendo éste quien determine las finalidades, medios y condiciones bajo las cuales deberán tratarse los datos personales.</p>
+      <p>En consecuencia, ENTRATIX no determinará las finalidades del tratamiento de los datos personales incorporados por el Cliente Empresarial, ni utilizará dicha información para fines propios, comerciales o distintos de aquellos necesarios para la prestación de los servicios contratados, salvo cuando exista una obligación legal o un requerimiento emitido por autoridad competente.</p>
+      <p>El acceso que pudiera tener el personal autorizado de ENTRATIX a la información alojada dentro de la plataforma se limitará estrictamente al desempeño de funciones relacionadas con:</p>
+      <ul>
+        <li>Implementación de la plataforma.</li>
+        <li>Configuración de servicios.</li>
+        <li>Soporte técnico.</li>
+        <li>Mantenimiento preventivo y correctivo.</li>
+        <li>Desarrollo de nuevas funcionalidades.</li>
+        <li>Corrección de incidencias.</li>
+        <li>Respaldo y recuperación de información.</li>
+        <li>Migración de datos.</li>
+        <li>Actualización de versiones.</li>
+        <li>Monitoreo de la infraestructura tecnológica.</li>
+        <li>Cualquier otra actividad indispensable para garantizar la continuidad y correcta prestación de los servicios contratados.</li>
+      </ul>
+      <p>Todo el personal de ENTRATIX que, con motivo de sus funciones, tenga acceso a datos personales tratados por cuenta de Clientes Empresariales se encuentra sujeto a obligaciones de confidencialidad y únicamente podrá acceder a dicha información bajo el principio de necesidad de conocer (need to know) y conforme a las políticas internas de seguridad de la información implementadas por ENTRATIX.</p>
+
+      <h2>Finalidades del tratamiento de los datos personales</h2>
+      <p>Los datos personales recabados por ENTRATIX serán tratados únicamente para las finalidades descritas en el presente Aviso de Privacidad, atendiendo a la naturaleza de la relación jurídica que exista entre el Titular y ENTRATIX.</p>
+
+      <h3>A. Usuarios de la Plataforma (B2C)</h3>
+      <p><strong>1. Finalidades Primarias</strong></p>
+      <p>Los datos personales de los Usuarios de la Plataforma serán tratados para las siguientes finalidades, las cuales son necesarias para la existencia, mantenimiento y cumplimiento de la relación jurídica con ENTRATIX:</p>
+      <ul>
+        <li>Identificar al Usuario y verificar su identidad cuando resulte necesario.</li>
+        <li>Crear, administrar y mantener cuentas de usuario dentro de la plataforma.</li>
+        <li>Procesar, administrar y confirmar la compra de boletos, productos o servicios ofrecidos a través de la plataforma.</li>
+        <li>Gestionar la emisión, entrega, activación, modificación, cancelación, reposición y validación de boletos físicos o digitales.</li>
+        <li>Permitir el acceso del Usuario a eventos, espectáculos, experiencias o recintos mediante los mecanismos de validación implementados por ENTRATIX.</li>
+        <li>Enviar confirmaciones de compra, boletos electrónicos, comprobantes, avisos relacionados con el evento o cualquier comunicación derivada de la contratación de los servicios.</li>
+        <li>Atender solicitudes de información, aclaraciones, cambios, cancelaciones, devoluciones, reembolsos, quejas y reclamaciones.</li>
+        <li>Brindar soporte técnico y atención al cliente.</li>
+        <li>Emitir comprobantes fiscales digitales cuando sean solicitados por el Titular.</li>
+        <li>Dar cumplimiento a obligaciones legales, fiscales, administrativas y regulatorias aplicables.</li>
+        <li>Cumplir obligaciones derivadas de contratos celebrados con organizadores, promotores, operadores de eventos o cualquier tercero relacionado con la prestación de los servicios.</li>
+        <li>Validar operaciones, prevenir fraudes, detectar actividades inusuales, proteger la seguridad de la plataforma y verificar la autenticidad de las transacciones realizadas.</li>
+        <li>Administrar el acceso y uso de la plataforma tecnológica, incluyendo la autenticación de usuarios, recuperación de cuentas y administración de credenciales.</li>
+        <li>Mantener registros históricos relacionados con las operaciones realizadas dentro de la plataforma cuando ello resulte necesario para cumplir obligaciones legales o contractuales.</li>
+      </ul>
+      <p><strong>2. Finalidades Secundarias</strong></p>
+      <p>Adicionalmente, y siempre que el Titular no manifieste su negativa, ENTRATIX podrá utilizar los datos personales para las siguientes finalidades secundarias:</p>
+      <ul>
+        <li>Enviar información sobre nuevos eventos, promociones, descuentos y campañas comerciales.</li>
+        <li>Remitir boletines informativos, publicidad o comunicaciones relacionadas con productos y servicios ofrecidos por ENTRATIX o por terceros vinculados con los eventos comercializados.</li>
+        <li>Realizar encuestas de satisfacción respecto de los servicios prestados.</li>
+        <li>Elaborar estadísticas, métricas, reportes y análisis internos para evaluar la calidad de los servicios.</li>
+        <li>Desarrollar nuevos productos, funcionalidades o mejoras en la plataforma.</li>
+        <li>Realizar estudios de mercado y análisis de tendencias de consumo mediante información estadística o, cuando resulte procedente, anonimizada.</li>
+      </ul>
+      <p>El Titular podrá negar o revocar su consentimiento para el tratamiento de sus datos personales respecto de las finalidades secundarias en cualquier momento, sin que ello afecte la prestación de los servicios contratados.</p>
+
+      <h3>B. Clientes Empresariales (B2B)</h3>
+      <p><strong>1. Finalidades Primarias</strong></p>
+      <p>Los datos personales correspondientes a representantes legales, apoderados, administradores, accionistas cuando resulte procedente, empleados, colaboradores o personas de contacto de los Clientes Empresariales serán tratados para las siguientes finalidades:</p>
+      <ol>
+        <li>Identificar y verificar la identidad del Cliente Empresarial y de las personas autorizadas para representarlo.</li>
+        <li>Integrar, administrar y mantener actualizado el expediente legal, corporativo, contractual, financiero y de cumplimiento del Cliente Empresarial.</li>
+        <li>Llevar a cabo procesos de conocimiento del cliente ("Know Your Customer" o KYC), prevención de lavado de dinero y demás procedimientos de cumplimiento normativo cuando resulten aplicables.</li>
+        <li>Celebrar, administrar, modificar, ejecutar, renovar, interpretar, dar seguimiento o terminar contratos, convenios, anexos, órdenes de servicio y demás instrumentos jurídicos relacionados con la prestación de los servicios.</li>
+        <li>Proporcionar acceso, implementación, configuración, parametrización, personalización, administración y licenciamiento de la plataforma tecnológica.</li>
+        <li>Crear y administrar cuentas de acceso, perfiles, permisos, credenciales y niveles de autorización dentro de la plataforma.</li>
+        <li>Brindar soporte técnico, mantenimiento preventivo y correctivo, monitoreo, actualización, migración de información, atención de incidencias y asistencia relacionada con los servicios contratados.</li>
+        <li>Emitir facturación, administrar procesos de cobranza, pagos, devoluciones y demás actividades relacionadas con la relación comercial.</li>
+        <li>Dar cumplimiento a obligaciones legales, fiscales, regulatorias, administrativas y contractuales.</li>
+        <li>Mantener comunicación con el Cliente Empresarial respecto de actualizaciones de la plataforma, mejoras, cambios tecnológicos, incidencias, mantenimiento programado, notificaciones de seguridad o cualquier otro aspecto relacionado con los servicios contratados.</li>
+        <li>Gestionar auditorías, controles internos, procesos de cumplimiento y revisiones de calidad relacionadas con los servicios prestados.</li>
+      </ol>
+      <p>Cuando la prestación de los servicios tecnológicos implique que ENTRATIX tenga acceso a datos personales incorporados por el Cliente Empresarial dentro de la plataforma, dicho tratamiento se realizará exclusivamente para la implementación, configuración, operación, monitoreo, mantenimiento, soporte técnico, respaldo, recuperación, actualización, migración, alojamiento, administración de infraestructura tecnológica y demás actividades estrictamente necesarias para la correcta prestación de los servicios contratados.</p>
+      <p>En dichos supuestos, ENTRATIX actuará exclusivamente como Encargado del tratamiento, sujetándose en todo momento a las instrucciones del Cliente Empresarial, quien conservará la calidad de Responsable del tratamiento.</p>
+      <p><strong>2. Finalidades Secundarias</strong></p>
+      <p>Adicionalmente, ENTRATIX podrá utilizar los datos personales de los Clientes Empresariales para:</p>
+      <ol>
+        <li>Informar sobre nuevos productos, funcionalidades, integraciones o desarrollos tecnológicos.</li>
+        <li>Enviar invitaciones a capacitaciones, seminarios, demostraciones, webinars, eventos corporativos o actividades de formación relacionadas con los servicios tecnológicos.</li>
+        <li>Realizar encuestas de satisfacción y medición de la calidad de los servicios.</li>
+        <li>Elaborar indicadores, estadísticas y reportes internos para mejorar los procesos de atención y prestación de servicios.</li>
+        <li>Desarrollar estrategias comerciales, análisis de mercado y mejora continua de los servicios tecnológicos.</li>
+      </ol>
+      <p>El Titular podrá manifestar en cualquier momento su negativa para que sus datos personales sean tratados para las finalidades secundarias descritas anteriormente.</p>
+
+      <h2>Transferencia y remisión de datos personales</h2>
+      <p>ENTRATIX podrá transferir o remitir datos personales, nacionales o internacionales, sin requerir el consentimiento del Titular cuando ello resulte procedente en términos de la LFPDPPP, su Reglamento y demás disposiciones aplicables.</p>
+      <p>Los datos personales podrán ser comunicados a:</p>
+      <ul>
+        <li>Organizadores, promotores, operadores de eventos y demás terceros involucrados en la prestación de los servicios contratados.</li>
+        <li>Instituciones financieras, pasarelas de pago, procesadores de pagos y demás proveedores relacionados con el procesamiento de transacciones.</li>
+        <li>Prestadores de servicios tecnológicos, de infraestructura, almacenamiento en la nube, telecomunicaciones, mensajería, soporte técnico o servicios informáticos que resulten necesarios para la operación de la plataforma.</li>
+        <li>Asesores jurídicos, auditores externos, consultores, aseguradoras y demás prestadores de servicios profesionales cuando resulte necesario para el cumplimiento de obligaciones legales o contractuales.</li>
+        <li>Autoridades judiciales, administrativas, fiscales o de cualquier otra naturaleza cuando exista una obligación legal, un mandato emitido por autoridad competente o sea necesario para la defensa de los derechos de ENTRATIX.</li>
+      </ul>
+      <p>Tratándose de los servicios tecnológicos prestados a Clientes Empresariales, ENTRATIX podrá realizar las remisiones de datos personales necesarias para la correcta prestación de los servicios contratados, actuando exclusivamente conforme a las instrucciones del Cliente Empresarial cuando tenga la calidad de Encargado del tratamiento.</p>
+      <p>Las transferencias y remisiones de datos personales se limitarán en todo momento a aquella información estrictamente necesaria para cumplir con las finalidades previstas en el presente Aviso de Privacidad y en la legislación aplicable.</p>
+
+      <h2>Subencargados</h2>
+      <p>Para la prestación de determinados servicios tecnológicos, ENTRATIX podrá apoyarse en terceros especializados que actúen como subencargados del tratamiento, incluyendo proveedores de infraestructura tecnológica, alojamiento en la nube, respaldo de información, monitoreo, soporte técnico, comunicaciones electrónicas, autenticación, análisis de seguridad y demás servicios relacionados con la operación de la plataforma.</p>
+      <p>En tales casos, ENTRATIX adoptará las medidas razonables para asegurar que dichos terceros se encuentren sujetos a obligaciones de confidencialidad y protección de datos personales equivalentes a las establecidas en la legislación aplicable y en los instrumentos contractuales correspondientes.</p>
+
+      <h2>Medios para limitar el uso o divulgación de los datos personales</h2>
+      <p>El Titular podrá limitar el uso o divulgación de sus datos personales para aquellas finalidades que no sean indispensables para la relación jurídica con ENTRATIX, mediante solicitud presentada a través del correo electrónico: <a href="mailto:atencionalcliente@entratix.odoo.com">atencionalcliente@entratix.odoo.com</a></p>
+      <p>Asimismo, el Titular podrá manifestar en cualquier momento su negativa para recibir comunicaciones comerciales, publicidad o información relacionada con promociones, sin que ello afecte la prestación de los servicios contratados.</p>
+      <p>ENTRATIX atenderá dichas solicitudes en un plazo razonable y adoptará las medidas necesarias para que el tratamiento de los datos personales se ajuste a la voluntad manifestada por el Titular, siempre que ello resulte legal y materialmente posible.</p>
+
+      <h2>Ejercicio de los Derechos ARCO</h2>
+      <p>En términos de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, el Titular podrá ejercer en cualquier momento sus Derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO), respecto de los datos personales cuyo tratamiento realice ENTRATIX en su carácter de Responsable.</p>
+      <h3>A. Derecho de Acceso</h3>
+      <p>El Titular tendrá derecho a conocer qué datos personales posee ENTRATIX, el origen de los mismos, las finalidades para las cuales son tratados, las transferencias realizadas y las condiciones generales del tratamiento.</p>
+      <h3>B. Derecho de Rectificación</h3>
+      <p>El Titular podrá solicitar la actualización, corrección o modificación de sus datos personales cuando éstos sean inexactos, incompletos o se encuentren desactualizados.</p>
+      <h3>C. Derecho de Cancelación</h3>
+      <p>El Titular podrá solicitar la cancelación de sus datos personales cuando considere que los mismos no están siendo tratados conforme a los principios, deberes y obligaciones previstos en la legislación aplicable, siempre que no exista obligación legal o contractual que exija su conservación.</p>
+      <h3>D. Derecho de Oposición</h3>
+      <p>El Titular podrá oponerse al tratamiento de sus datos personales para fines específicos cuando exista causa legítima o cuando el tratamiento tenga por objeto finalidades distintas de aquellas que dieron origen a la relación jurídica con ENTRATIX.</p>
+
+      <h3>Procedimiento para ejercer los Derechos ARCO</h3>
+      <p>Las solicitudes para el ejercicio de los Derechos ARCO deberán enviarse al correo electrónico: <a href="mailto:atencionalcliente@entratix.odoo.com">atencionalcliente@entratix.odoo.com</a></p>
+      <p>La solicitud deberá contener, cuando menos:</p>
+      <ul>
+        <li>Nombre completo del Titular.</li>
+        <li>Domicilio o medio para recibir notificaciones.</li>
+        <li>Documentos que acrediten su identidad o, en su caso, la representación legal correspondiente.</li>
+        <li>Descripción clara y precisa del derecho que desea ejercer.</li>
+        <li>Cualquier elemento o documento que facilite la localización de los datos personales objeto de la solicitud.</li>
+      </ul>
+      <p>Cuando la solicitud resulte insuficiente o no acompañe la documentación necesaria para su atención, ENTRATIX podrá requerir al Titular la información adicional que resulte procedente dentro de los cinco días hábiles siguientes a la recepción de la solicitud.</p>
+      <p>El Titular contará con un plazo de diez días hábiles para atender el requerimiento correspondiente. En caso contrario, la solicitud se tendrá por no presentada.</p>
+      <p>ENTRATIX comunicará al Titular la determinación adoptada dentro del plazo máximo de veinte días hábiles contados a partir de la recepción de la solicitud completa.</p>
+      <p>Cuando la solicitud resulte procedente, la misma será hecha efectiva dentro de los quince días hábiles siguientes a la fecha en que se comunique la respuesta al Titular.</p>
+      <p>Los plazos anteriormente señalados podrán ampliarse una sola vez por un periodo igual cuando las circunstancias del caso lo justifiquen, en términos de la legislación aplicable.</p>
+
+      <h3>Tratamiento realizado como Encargado</h3>
+      <p>Cuando los datos personales sean tratados por ENTRATIX únicamente en su carácter de Encargado por cuenta de un Cliente Empresarial, las solicitudes relacionadas con el ejercicio de los Derechos ARCO deberán presentarse directamente ante dicho Cliente Empresarial, quien tiene la calidad de Responsable del tratamiento.</p>
+
+      <h2>Revocación del consentimiento</h2>
+      <p>El Titular podrá revocar, en cualquier momento, el consentimiento que haya otorgado para el tratamiento de sus datos personales, siempre que no exista impedimento legal o una obligación derivada de la relación jurídica existente.</p>
+      <p>La revocación del consentimiento deberá solicitarse mediante el mismo procedimiento previsto para el ejercicio de los Derechos ARCO.</p>
+      <p>La revocación no tendrá efectos retroactivos respecto de los tratamientos efectuados con anterioridad a la fecha en que ésta surta efectos.</p>
+
+      <h2>Confidencialidad</h2>
+      <p>ENTRATIX reconoce la importancia de la confidencialidad de la información personal que le es confiada.</p>
+      <p>Por ello, mantiene políticas, procedimientos y controles internos destinados a garantizar que los datos personales únicamente sean tratados por personal autorizado y exclusivamente para el cumplimiento de las funciones que les hayan sido encomendadas.</p>
+      <p>Todo el personal, colaboradores, proveedores, contratistas, asesores y terceros que, con motivo de la prestación de servicios, tengan acceso a datos personales, estarán sujetos a obligaciones contractuales y legales de confidencialidad, aun después de terminada la relación jurídica correspondiente.</p>
+      <p>Asimismo, ENTRATIX implementa controles internos bajo el principio de mínimo privilegio y necesidad de conocer (Need to Know), limitando el acceso únicamente a aquellas personas cuya intervención resulte indispensable para la prestación de los servicios.</p>
+
+      <h2>Medidas de seguridad</h2>
+      <p>ENTRATIX implementa y mantiene medidas de seguridad administrativas, técnicas y físicas razonables y apropiadas para proteger los datos personales contra daño, pérdida, alteración, destrucción, acceso, uso, divulgación o tratamiento no autorizado.</p>
+      <p>Entre otras medidas, ENTRATIX podrá implementar, según la naturaleza de los servicios prestados:</p>
+      <ul>
+        <li>mecanismos de autenticación y control de accesos;</li>
+        <li>perfiles diferenciados de usuarios;</li>
+        <li>registros de auditoría y trazabilidad;</li>
+        <li>cifrado de comunicaciones y transmisión segura de información;</li>
+        <li>almacenamiento seguro de la información;</li>
+        <li>respaldos periódicos;</li>
+        <li>monitoreo de infraestructura tecnológica;</li>
+        <li>gestión de vulnerabilidades;</li>
+        <li>actualización de sistemas;</li>
+        <li>políticas de seguridad de la información;</li>
+        <li>controles de continuidad del negocio;</li>
+        <li>capacitación permanente al personal en materia de protección de datos personales y seguridad de la información.</li>
+      </ul>
+      <p>Los servicios en línea proporcionados por ENTRATIX utilizan protocolos de comunicación segura, incluyendo tecnologías de cifrado como SSL/TLS o aquellas que los sustituyan, con el propósito de proteger la confidencialidad e integridad de la información transmitida a través de Internet.</p>
+      <p>Sin perjuicio de lo anterior, el Titular reconoce que ninguna transmisión electrónica de información ni sistema de almacenamiento puede garantizar seguridad absoluta, por lo que ENTRATIX implementará en todo momento medidas razonables acordes con los riesgos inherentes al tratamiento realizado.</p>
+
+      <h2>Vulneraciones de seguridad</h2>
+      <p>En caso de ocurrir una vulneración de seguridad que afecte de forma significativa los derechos patrimoniales o morales de los Titulares, ENTRATIX notificará dicha situación cuando así resulte exigible conforme a la legislación aplicable.</p>
+      <p>Dicha notificación podrá contener, entre otros aspectos:</p>
+      <ul>
+        <li>la naturaleza del incidente;</li>
+        <li>los datos personales comprometidos;</li>
+        <li>las recomendaciones dirigidas al Titular para proteger sus intereses;</li>
+        <li>las medidas correctivas implementadas por ENTRATIX;</li>
+        <li>los medios mediante los cuales podrá obtener información adicional sobre el incidente.</li>
+      </ul>
+      <p>ENTRATIX adoptará las medidas técnicas, administrativas y legales que resulten necesarias para contener, mitigar y remediar los efectos derivados de cualquier vulneración de seguridad.</p>
+
+      <h2>Conservación de los datos personales</h2>
+      <p>Los datos personales serán conservados únicamente durante el tiempo estrictamente necesario para cumplir con las finalidades previstas en el presente Aviso de Privacidad, así como durante los plazos de conservación establecidos por la legislación fiscal, mercantil, administrativa, contractual o cualquier otra disposición legal aplicable.</p>
+      <p>Una vez concluidos dichos plazos, los datos personales serán bloqueados y posteriormente eliminados, anonimizados o destruidos conforme a las políticas internas de conservación de información implementadas por ENTRATIX, salvo que exista disposición legal que exija su conservación por un periodo mayor.</p>
+
+      <h2>Uso de cookies y otras tecnologías de rastreo</h2>
+      <p>ENTRATIX utiliza cookies, web beacons, píxeles, etiquetas, identificadores de dispositivos y demás tecnologías de rastreo (en conjunto, las "Tecnologías de Rastreo") para mejorar la experiencia de navegación de los Usuarios, optimizar el funcionamiento de la plataforma, mantener la seguridad de los servicios y obtener información estadística sobre el uso de los mismos.</p>
+      <p>Las Tecnologías de Rastreo podrán utilizarse, entre otras finalidades, para:</p>
+      <ul>
+        <li>Reconocer al Usuario durante su navegación o en futuras visitas.</li>
+        <li>Mantener sesiones activas y preferencias de configuración.</li>
+        <li>Facilitar procesos de autenticación y acceso a la plataforma.</li>
+        <li>Recordar configuraciones previamente seleccionadas por el Usuario.</li>
+        <li>Analizar el funcionamiento, rendimiento y disponibilidad de la plataforma.</li>
+        <li>Detectar actividades inusuales, accesos no autorizados o posibles intentos de fraude.</li>
+        <li>Obtener estadísticas relacionadas con la navegación, uso de funcionalidades y desempeño de los servicios.</li>
+        <li>Mejorar la experiencia del Usuario y desarrollar nuevas funcionalidades.</li>
+      </ul>
+      <p>Las Tecnologías de Rastreo podrán recabar información como:</p>
+      <ul>
+        <li>Dirección IP.</li>
+        <li>Tipo de navegador.</li>
+        <li>Sistema operativo.</li>
+        <li>Idioma de preferencia.</li>
+        <li>Fecha y hora de acceso.</li>
+        <li>Páginas visitadas.</li>
+        <li>Tiempo de permanencia.</li>
+        <li>Acciones realizadas dentro de la plataforma.</li>
+        <li>Identificadores únicos del dispositivo.</li>
+        <li>Información técnica relacionada con la conexión utilizada.</li>
+      </ul>
+      <p>El Usuario podrá configurar su navegador para aceptar, bloquear o eliminar las cookies y demás Tecnologías de Rastreo; sin embargo, la deshabilitación de las mismas podría afectar el funcionamiento adecuado de determinadas funcionalidades de la plataforma o impedir la prestación de algunos servicios.</p>
+
+      <h2>Decisiones automatizadas y elaboración de perfiles</h2>
+      <p>ENTRATIX podrá utilizar procesos automatizados para la detección de operaciones inusuales, prevención de fraude, validación de transacciones, administración de riesgos, seguridad informática y protección de la plataforma.</p>
+      <p>No obstante, ENTRATIX no adopta decisiones basadas exclusivamente en tratamientos automatizados que produzcan efectos jurídicos o afecten significativamente los derechos de los Titulares, salvo cuando ello resulte necesario para la ejecución de la relación jurídica existente, sea autorizado por la legislación aplicable o medie el consentimiento correspondiente.</p>
+
+      <h2>Menores de edad</h2>
+      <p>Los servicios prestados por ENTRATIX no se encuentran dirigidos de manera específica a menores de edad.</p>
+      <p>En caso de que ENTRATIX tenga conocimiento de que ha recabado datos personales de menores de edad sin el consentimiento de quien ejerza la patria potestad o tutela, adoptará las medidas razonables para eliminar dicha información o regularizar el tratamiento conforme a la legislación aplicable.</p>
+      <p>Los padres, tutores o representantes legales serán responsables de supervisar el acceso y uso que los menores realicen de la plataforma.</p>
+
+      <h2>Sitios web de terceros</h2>
+      <p>La plataforma de ENTRATIX podrá contener enlaces, vínculos o referencias a sitios web, aplicaciones o servicios administrados por terceros.</p>
+      <p>ENTRATIX no controla ni es responsable de las políticas de privacidad, contenido, disponibilidad o prácticas de tratamiento de datos personales implementadas por dichos terceros, por lo que recomienda a los Usuarios consultar los avisos de privacidad correspondientes antes de proporcionar cualquier información personal.</p>
+
+      <h2>Actualizaciones al presente Aviso de Privacidad</h2>
+      <p>ENTRATIX podrá modificar, actualizar o complementar el presente Aviso de Privacidad en cualquier momento, derivado de:</p>
+      <ul>
+        <li>reformas legales o regulatorias;</li>
+        <li>cambios en la prestación de los servicios;</li>
+        <li>implementación de nuevos productos o funcionalidades;</li>
+        <li>modificaciones en las finalidades del tratamiento;</li>
+        <li>cambios en los procesos internos de protección de datos personales; o</li>
+        <li>cualquier otra circunstancia que así lo requiera.</li>
+      </ul>
+      <p>Las modificaciones correspondientes serán publicadas a través del sitio web oficial de ENTRATIX o por cualquier otro medio que resulte adecuado para informar a los Titulares.</p>
+      <p>La fecha de la última actualización aparecerá al final del presente Aviso de Privacidad.</p>
+
+      <h2>Contacto</h2>
+      <p>Para cualquier duda relacionada con el presente Aviso de Privacidad, el tratamiento de datos personales o el ejercicio de los derechos previstos en la legislación aplicable, el Titular podrá comunicarse con ENTRATIX a través de los siguientes medios de contacto:</p>
+      <p><strong>Correo electrónico:</strong><br><a href="mailto:atencionalcliente@entratix.odoo.com">atencionalcliente@entratix.odoo.com</a></p>
+      <p><strong>Domicilio:</strong><br>14 Sur No. Ext. 4302, Int. 112, Colonia Jardines de San Manuel, C.P. 72570, Puebla, Puebla, México.</p>
+
+      <h2>Autoridad competente</h2>
+      <p>Si el Titular considera que su derecho a la protección de datos personales ha sido vulnerado por alguna conducta u omisión atribuible a ENTRATIX, o presume que existe alguna violación a las disposiciones previstas en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, podrá acudir ante la autoridad competente en materia de protección de datos personales para hacer valer los derechos que conforme a derecho correspondan.</p>
+
+      <h2>Disposiciones generales</h2>
+      <p>La interpretación, ejecución y cumplimiento del presente Aviso de Privacidad se regirá por las leyes de los Estados Unidos Mexicanos.</p>
+      <p>La nulidad, invalidez o inaplicabilidad de cualquiera de las disposiciones contenidas en el presente Aviso de Privacidad no afectará la validez de las demás disposiciones, las cuales permanecerán vigentes y producirán todos sus efectos legales.</p>
+      <p>La falta de ejercicio por parte de ENTRATIX de cualquier derecho derivado del presente Aviso de Privacidad no constituirá renuncia al mismo.</p>
+      <p>El presente Aviso de Privacidad constituye el instrumento mediante el cual ENTRATIX informa a los Titulares sobre el tratamiento de sus datos personales y sustituye cualquier versión anterior publicada con el mismo objeto.</p>
+      <p class="legal-updated">Última actualización: Julio de 2026.</p>
+
+      <h2>Organizador del evento y proveedor del servicio de boletaje</h2>
+      <p>Para todos los efectos legales relacionados con los eventos comercializados a través de la plataforma tecnológica de ENTRATIX, se hace del conocimiento del Usuario lo siguiente:</p>
+      <h3>1. Organizador del Evento</h3>
+      <p>El organizador, promotor, productor y responsable directo de la realización de cada evento ofrecido a través de la plataforma es la persona física o moral identificada en la información específica del evento correspondiente (en lo sucesivo, el "Organizador").</p>
+      <p>El Organizador será el único responsable frente al Usuario respecto de la planeación, producción, organización, ejecución y desarrollo del evento, así como de cualquier situación relacionada con el mismo, incluyendo de manera enunciativa mas no limitativa:</p>
+      <ul>
+        <li>La realización, suspensión, cancelación, reprogramación o modificación del evento.</li>
+        <li>Los cambios de fecha, horario, recinto, distribución de localidades o aforo.</li>
+        <li>Las políticas de acceso, permanencia, admisión y seguridad del evento.</li>
+        <li>La calidad, contenido, producción, logística y ejecución del evento.</li>
+        <li>La atención de reclamaciones relacionadas con la organización o desarrollo del evento.</li>
+        <li>Cualquier incumplimiento derivado de obligaciones asumidas por el Organizador frente al Usuario.</li>
+      </ul>
+      <h3>2. ENTRATIX como Proveedor del Servicio de Boletaje</h3>
+      <p>ENTRATIX proporciona una plataforma tecnológica para la comercialización, distribución y administración de boletos, actuando como proveedor del servicio de boletaje y, según corresponda a cada evento, como intermediario entre el Organizador y el Usuario para facilitar la adquisición de boletos.</p>
+      <p>En consecuencia, ENTRATIX:</p>
+      <ul>
+        <li>No es el organizador, promotor, productor ni operador del evento, salvo que expresamente se indique lo contrario.</li>
+        <li>No participa en la organización, producción, ejecución o desarrollo del evento.</li>
+        <li>No determina las características, condiciones particulares, contenido, duración, programación o calidad del evento.</li>
+        <li>No controla las políticas de acceso, permanencia o admisión establecidas por el Organizador.</li>
+        <li>No será responsable por cancelaciones, reprogramaciones, modificaciones, retrasos, cambios de recinto, suspensión parcial o total del evento, caso fortuito, fuerza mayor o cualquier otro incumplimiento atribuible al Organizador o a terceros ajenos a ENTRATIX.</li>
+        <li>Únicamente será responsable por el correcto funcionamiento de la plataforma tecnológica de comercialización de boletos, así como por la prestación de los servicios que expresamente le correspondan conforme a la legislación aplicable y a los presentes Términos y Condiciones.</li>
+      </ul>
+      <h3>3. Relación Jurídica con el Usuario</h3>
+      <p>La adquisición de boletos a través de la plataforma genera una relación jurídica entre el Usuario y el Organizador respecto del evento correspondiente.</p>
+      <p>En consecuencia, cualquier reclamación, aclaración, solicitud de reembolso, cambio, compensación o cualquier otra controversia relacionada con la organización, realización, modificación, cancelación, reprogramación, acceso, ejecución o calidad del evento deberá dirigirse al Organizador, quien será el responsable de atenderla conforme a sus políticas y a la legislación aplicable.</p>
+      <p>Sin perjuicio de lo anterior, ENTRATIX podrá colaborar como medio de comunicación entre el Usuario y el Organizador, facilitando la transmisión de información, notificaciones o solicitudes cuando ello resulte procedente; sin que dicha colaboración implique asumir obligaciones, responsabilidades o garantías que legalmente correspondan al Organizador.</p>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <img src="https://static.codia.ai/image/2025-10-24/UaTKihWK5g.png" alt="Logo Footer Entratix" class="footer-logo-img" loading="lazy">
+      <nav class="footer-legal" aria-label="Enlaces legales">
+        <a href="legal.html#terminos">Términos y Condiciones</a>
+        <a href="legal.html#aviso">Aviso de Privacidad</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/entratix?igsh=MTloaWxmeTF5anA3Mw==" class="social-link" aria-label="Instagram"><img src="https://static.codia.ai/image/2025-10-24/09JcQ8Cieg.png" class="social-icon" alt="Instagram" loading="lazy"></a>
+        <a href="https://www.facebook.com/entratix" class="social-link" aria-label="Facebook"><img src="https://static.codia.ai/image/2025-10-24/ojsVVg6OW1.png" class="social-icon" alt="Facebook" loading="lazy"></a>
+        <a href="https://www.linkedin.com/company/entratix?trk=blended-typeahead" class="social-link" aria-label="LinkedIn"><img src="https://static.codia.ai/image/2025-10-24/4m9E7Le8ZN.png" class="social-icon" alt="LinkedIn" loading="lazy"></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">&#8679;</button>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    mobileMenu.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* Tabs */
+    const tabs = document.querySelectorAll('.legal-tab');
+    const docs = document.querySelectorAll('.legal-doc');
+    function showDoc(id, scroll) {
+      if (!document.getElementById(id)) id = 'terminos';
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.target === id));
+      docs.forEach(d => d.classList.toggle('active', d.id === id));
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      else window.location.hash = id;
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => showDoc(t.dataset.target, true)));
+    window.addEventListener('hashchange', () => showDoc(location.hash.replace('#', ''), true));
+    showDoc(location.hash.replace('#', '') || 'terminos', false);
+
+    /* Back to top */
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 400));
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>

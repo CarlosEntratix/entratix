@@ -179,6 +179,12 @@
  
     .footer-logo-img { width: 135px; height: 29px; object-fit: contain; }
     .social-links { display: flex; gap: 16px; }
+    .footer-legal { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+    .footer-legal a {
+      text-decoration: none; color: #373736; font-size: 13px;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: #F28F22; }
     .social-icon { width: 27px; height: 27px; object-fit: contain; transition: transform 0.2s; }
     .social-link:hover .social-icon { transform: scale(1.15); opacity: 0.85; }
  
@@ -315,6 +321,10 @@
   <footer class="footer">
     <div class="footer-content">
       <img src="https://static.codia.ai/image/2025-10-24/UaTKihWK5g.png" alt="Logo Footer Entratix" class="footer-logo-img" loading="lazy">
+      <nav class="footer-legal" aria-label="Enlaces legales">
+        <a href="legal.html#terminos">Términos y Condiciones</a>
+        <a href="legal.html#aviso">Aviso de Privacidad</a>
+      </nav>
       <div class="social-links">
         <a href="https://www.instagram.com/entratix?igsh=MTloaWxmeTF5anA3Mw==" class="social-link" aria-label="Instagram"><img src="https://static.codia.ai/image/2025-10-24/09JcQ8Cieg.png" class="social-icon" alt="Instagram" loading="lazy"></a>
         <a href="https://www.facebook.com/entratix" class="social-link" aria-label="Facebook"><img src="https://static.codia.ai/image/2025-10-24/ojsVVg6OW1.png" class="social-icon" alt="Facebook" loading="lazy"></a>
